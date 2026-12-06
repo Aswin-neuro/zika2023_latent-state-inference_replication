@@ -1,0 +1,126 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuYW5vdmEobV9mdWxsKVxuYGBgIn0= -->
+
+```r
+anova(m_full)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+anova(m_full)
+```"
+"1","Type III Analysis of Variance Table with Satterthwaite's method
+                             Sum Sq Mean Sq NumDF   DenDF  F value    Pr(>F)    
+ta_c                         0.0000  0.0000     1 309.818   0.0000  0.996861    
+contingency                  0.0070  0.0035     2  16.947   0.1296  0.879311    
+trtype_str                  11.4250 11.4250     1 308.261 425.0076 < 2.2e-16 ***
+ta_c:contingency             0.0270  0.0135     2 309.263   0.5023  0.605632    
+ta_c:trtype_str              0.1857  0.1857     1 308.261   6.9064  0.009019 ** 
+contingency:trtype_str       1.7542  0.8771     2 308.261  32.6285 1.402e-13 ***
+ta_c:contingency:trtype_str  0.0781  0.0391     2 308.261   1.4528  0.235503    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZW1tZWFucyhtX2Z1bGwsIHBhaXJ3aXNlIH4gdHJ0eXBlX3N0cilcbmBgYCJ9 -->
+
+```r
+emmeans(m_full, pairwise ~ trtype_str)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+emmeans(m_full, pairwise ~ trtype_str)
+```"
+"1","$emmeans
+ trtype_str emmean    SE   df lower.CL upper.CL
+ hi-prob     0.718 0.023 1.23    0.528    0.909
+ low-prob    0.302 0.023 1.23    0.112    0.493
+
+Results are averaged over the levels of: contingency 
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$contrasts
+ contrast               estimate     SE  df t.ratio p.value
+ (hi-prob) - (low-prob)    0.416 0.0199 242  20.876 <0.0001
+
+Results are averaged over the levels of: contingency 
+Degrees-of-freedom method: kenward-roger 
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZW1tZWFucyhtX2Z1bGwsIHBhaXJ3aXNlIH4gdHJ0eXBlX3N0ciB8IGNvbnRpbmdlbmN5KVxuYGBgIn0= -->
+
+```r
+emmeans(m_full, pairwise ~ trtype_str | contingency)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+emmeans(m_full, pairwise ~ trtype_str | contingency)
+```"
+"1","$emmeans
+contingency = 60/40:
+ trtype_str emmean     SE   df lower.CL upper.CL
+ hi-prob     0.608 0.0373 6.76   0.5195    0.697
+ low-prob    0.417 0.0373 6.76   0.3285    0.506
+
+contingency = 75/25:
+ trtype_str emmean     SE   df lower.CL upper.CL
+ hi-prob     0.724 0.0185 6.24   0.6792    0.769
+ low-prob    0.306 0.0185 6.24   0.2615    0.351
+
+contingency = 90/10:
+ trtype_str emmean     SE   df lower.CL upper.CL
+ hi-prob     0.822 0.0370 6.39   0.7327    0.911
+ low-prob    0.184 0.0370 6.39   0.0945    0.273
+
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$contrasts
+contingency = 60/40:
+ contrast               estimate     SE  df t.ratio p.value
+ (hi-prob) - (low-prob)    0.191 0.0387 242   4.932 <0.0001
+
+contingency = 75/25:
+ contrast               estimate     SE  df t.ratio p.value
+ (hi-prob) - (low-prob)    0.418 0.0247 242  16.881 <0.0001
+
+contingency = 90/10:
+ contrast               estimate     SE  df t.ratio p.value
+ (hi-prob) - (low-prob)    0.638 0.0381 242  16.732 <0.0001
+
+Degrees-of-freedom method: kenward-roger 
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZW10cmVuZHMobV9mdWxsLCBwYWlyd2lzZSB+IHRydHlwZV9zdHIsIHZhciA9IFwidGFfY1wiKVxuYGBgIn0= -->
+
+```r
+emtrends(m_full, pairwise ~ trtype_str, var = \"ta_c\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+emtrends(m_full, pairwise ~ trtype_str, var = \"ta_c\")
+```"
+"1","$emtrends
+ trtype_str ta_c.trend      SE  df  lower.CL upper.CL
+ hi-prob       0.00235 0.00127 191 -0.000161 0.004860
+ low-prob     -0.00236 0.00127 191 -0.004867 0.000154
+
+Results are averaged over the levels of: contingency 
+Degrees-of-freedom method: kenward-roger 
+Confidence level used: 0.95 
+
+$contrasts
+ contrast               estimate      SE  df t.ratio p.value
+ (hi-prob) - (low-prob)  0.00471 0.00179 242   2.628  0.0091
+
+Results are averaged over the levels of: contingency 
+Degrees-of-freedom method: kenward-roger 
+"

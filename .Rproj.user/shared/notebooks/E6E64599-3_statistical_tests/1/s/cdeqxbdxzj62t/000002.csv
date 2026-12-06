@@ -1,0 +1,16 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGlicmFyeShrbml0cik7bGlicmFyeShicm9vbSk7IGxpYnJhcnkobG1lNCk7IGxpYnJhcnkobG1lclRlc3QpOyBcbmxpYnJhcnkoZW1tZWFucyk7IGxpYnJhcnkoZWZmZWN0c2l6ZSk7IGxpYnJhcnkoZHBseXIpOyBsaWJyYXJ5KGthYmxlRXh0cmEpXG5cbmBgYCJ9 -->
+
+```r
+library(knitr);library(broom); library(lme4); library(lmerTest); 
+library(emmeans); library(effectsize); library(dplyr); library(kableExtra)
+
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+library(knitr);library(broom); library(lme4); library(lmerTest); 
+library(emmeans); library(effectsize); library(dplyr); library(kableExtra)
+
+```"

@@ -1,0 +1,112 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+```{r}
+library(knitr);library(broom); library(lme4); library(lmerTest);
+library(emmeans); library(effectsize); library(dplyr); library(kableExtra);library(here)
+
+```
+
+```{r}
+rm(list = ls())
+df <- read.csv(here::here("data", "processed" ,"labelled_data.csv"))
+names(df)
+unique(df$study_str)
+unique(df$contingency)
+```
+
+checking for statistical significance same participant can appear in different studies in experiment 3 in same study_str itself we can have different contingency
+
+```{r}
+study_str_df <- df |>  dplyr::filter(study_str == 'study_3')
+unique(study_str_df$contingency)
+```
+
+- only 3 different contingency in study_3 = 60/40, 75/25, 90/10
+
+## LMM: ta and trtypr_str
+
+```{r}
+df_lmm <- df |>
+  dplyr::filter(trtype_str %in% c("hi-prob", "low-prob")) |>
+  dplyr::group_by(id, study_str, contingency, trtype_str, ta) |>
+  dplyr::summarise(prob = mean(subj_prob, na.rm = TRUE),
+            .groups = 'drop')
+#model - cue
+m_cue <- lmerTest::lmer(prob ~ trtype_str + (1|id)+(1|study_str),
+              data = df_lmm)
+m_cue
+```
+
+- we have grouped by: each id for each experiment(study) in each contingency in [60/40 ..] each trtype in [hi-prob, low-prob] each ta [hta vs lta] then took the mean.
+
+- standard deviation for participant IDs is essentially zero. This means that after accounting for the rest of the model, there is virtually no variance left to explain between different individuals.
+
+- it can be overfit? in that case (1\|id) is not necessary. Since the variance is almost 0, that means the random intercept is almost not needed.because taking the mean along each participant makes the number of observations: for each participant: expt 1: 2 observation for hi-prob and low-prob = 4 values expt 3: 2 x 3 = 6 observations, so this will have very low variance.
+
+### model results
+
+```{r}
+m1_a  <-anova(m_cue)
+m1_e  <-emmeans::emmeans(m_cue, pairwise ~ trtype_str)
+m1_ef <-effectsize::effectsize(m1_a, type = "eta")
+cat(knitr::kable(m1_a, digits = 3, caption = "ANOVA", format = "simple"), sep = "\n")
+cat(knitr::kable(m1_e$emmeans, digits = 3, caption = "Estimated means", format = "simple"), sep = "\n")
+cat(knitr::kable(m1_e$contrasts, digits = 3, caption = "Pairwise contrasts", format = "simple"), sep = "\n")
+cat(knitr::kable(m1_ef, digits = 3, caption = "Effect sizes", format = "simple"), sep = "\n")
+
+```
+
+**Answering** Q1. Is there any cue effect? anova(m_cue) gave P-value of 2.2e-16 for the lmm checking the `63: m1a<-lmer(prob ~ ta*contingency*trtype_str + (1|id) + (1|study_str), stable_data)` is what is used in paper
+
+```{r}
+ta_mean <- df_lmm |>
+  dplyr::distinct(id, ta) |>
+  dplyr::summarise(m = mean(ta)) |>
+  dplyr::pull(m)
+
+df1_lmm <- df_lmm |> dplyr::mutate(ta_c = ta - ta_mean)
+m_full <- lmerTest::lmer(prob ~ ta_c * contingency * trtype_str + (1 | id) + (1 | study_str),
+               data = df1_lmm)
+
+nrow(dplyr::distinct(df_lmm, id, ta)) # 89 participants
+ta_mean # 39.7
+mean(dplyr::distinct(df1_lmm, id, ta_c)$ta_c) # checking normalization
+```
+
+```{r}
+anova(m_full)
+emmeans::emmeans(m_full, pairwise ~ trtype_str)
+emmeans::emmeans(m_full, pairwise ~ trtype_str | contingency)
+emmeans::emtrends(m_full, pairwise ~ trtype_str, var = "ta_c")
+```
+
+### Replicated statistics
+
+trtype_str - is the stable cues ta_c - is the centered trait anxiety scores
+
+Q1.Is there any statistical sig between the rating for high and low cue? Anova measures if there is any sig diff among these factors
+
+Conclusion 1: trtype_str gave np2 \~ 0.00. This means that the rating with respect to the cues (high and low) are significantly different.
+
+Conclusion 2: trtype:ta to subj prob also gave \*\* significance. This means that the subj_prob: of hta and lta for stable high and stable low is significantly different.
+
+Conclusion 3: contingency:trtype_str gave \*\*\* significance This means that, the subj prob: of 90/10, .. for stable high and stable low is significantly different.
+
+*emmeans* gives: high-prob 0.718 low-prob 0.302
+
+people rated high prob cue higher and low prob cues lower.
+
+Q2.Does HC-LC gap follow the true probs in each sessions? yes, conclusion 3 contingency = 60/40: trtype_str emmean SE\
+hi-prob 0.608 0.0373 low-prob 0.417 0.0373
+
+contingency = 75/25: trtype_str emmean SE\
+hi-prob 0.724 0.0185 low-prob 0.306 0.0185
+
+contingency = 90/10: trtype_str emmean SE hi-prob 0.822 0.0370 low-prob 0.184 0.0370
+
+Q3.Does the gap between the stable cues change with TA? ta_c:trtype_str 0.1857 0.1857 1 308.261 6.9064 0.009019 \*\*
+
+plot 2 (regression) with ta_c

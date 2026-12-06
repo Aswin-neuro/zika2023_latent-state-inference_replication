@@ -1,0 +1,79 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubTFfYSAgPC0gYW5vdmEobV9jdWUpXG5tMV9lICA8LSBlbW1lYW5zKG1fY3VlLCBwYWlyd2lzZSB+IHRydHlwZV9zdHIpXG5tMV9lZiA8LSBlZmZlY3RzaXplOjplZmZlY3RzaXplKG0xX2EsIHR5cGUgPSBcImV0YVwiKVxuY2F0KGthYmxlKG0xX2EsICAgICAgICAgICAgZGlnaXRzID0gMywgY2FwdGlvbiA9IFwiQU5PVkFcIiwgICAgICAgICAgICAgZm9ybWF0ID0gXCJzaW1wbGVcIiksIHNlcCA9IFwiXFxuXCIpXG5gYGAifQ== -->
+
+```r
+m1_a  <- anova(m_cue)
+m1_e  <- emmeans(m_cue, pairwise ~ trtype_str)
+m1_ef <- effectsize::effectsize(m1_a, type = \"eta\")
+cat(kable(m1_a,            digits = 3, caption = \"ANOVA\",             format = \"simple\"), sep = \"\n\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+m1_a  <- anova(m_cue)
+m1_e  <- emmeans(m_cue, pairwise ~ trtype_str)
+m1_ef <- effectsize::effectsize(m1_a, type = \"eta\")
+cat(kable(m1_a,            digits = 3, caption = \"ANOVA\",             format = \"simple\"), sep = \"\n\")
+```"
+"1","Table: ANOVA
+
+              Sum Sq   Mean Sq   NumDF     DenDF   F value   Pr(>F)
+-----------  -------  --------  ------  --------  --------  -------
+trtype_str    14.057    14.057       1   318.401   428.842        0
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY2F0KGthYmxlKG0xX2UkZW1tZWFucywgICAgZGlnaXRzID0gMywgY2FwdGlvbiA9IFwiRXN0aW1hdGVkIG1lYW5zXCIsICAgZm9ybWF0ID0gXCJzaW1wbGVcIiksIHNlcCA9IFwiXFxuXCIpXG5gYGAifQ== -->
+
+```r
+cat(kable(m1_e$emmeans,    digits = 3, caption = \"Estimated means\",   format = \"simple\"), sep = \"\n\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+cat(kable(m1_e$emmeans,    digits = 3, caption = \"Estimated means\",   format = \"simple\"), sep = \"\n\")
+```"
+"1","Table: Estimated means
+
+trtype_str    emmean      SE      df   lower.CL   upper.CL
+-----------  -------  ------  ------  ---------  ---------
+hi-prob        0.720   0.019   2.254      0.645      0.795
+low-prob       0.303   0.019   2.254      0.228      0.377
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY2F0KGthYmxlKG0xX2UkY29udHJhc3RzLCAgZGlnaXRzID0gMywgY2FwdGlvbiA9IFwiUGFpcndpc2UgY29udHJhc3RzXCIsIGZvcm1hdCA9IFwic2ltcGxlXCIpLCBzZXAgPSBcIlxcblwiKVxuYGBgIn0= -->
+
+```r
+cat(kable(m1_e$contrasts,  digits = 3, caption = \"Pairwise contrasts\", format = \"simple\"), sep = \"\n\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+cat(kable(m1_e$contrasts,  digits = 3, caption = \"Pairwise contrasts\", format = \"simple\"), sep = \"\n\")
+```"
+"1","Table: Pairwise contrasts
+
+contrast                  estimate     SE        df   t.ratio   p.value
+-----------------------  ---------  -----  --------  --------  --------
+(hi-prob) - (low-prob)       0.418   0.02   251.278    20.709         0
+"
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY2F0KGthYmxlKG0xX2VmLCAgICAgICAgICAgZGlnaXRzID0gMywgY2FwdGlvbiA9IFwiRWZmZWN0IHNpemVzXCIsICAgICAgZm9ybWF0ID0gXCJzaW1wbGVcIiksIHNlcCA9IFwiXFxuXCIpXG5gYGAifQ== -->
+
+```r
+cat(kable(m1_ef,           digits = 3, caption = \"Effect sizes\",      format = \"simple\"), sep = \"\n\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+cat(kable(m1_ef,           digits = 3, caption = \"Effect sizes\",      format = \"simple\"), sep = \"\n\")
+```"
+"1","Table: Effect sizes
+
+Parameter     Eta2_partial     CI   CI_low   CI_high
+-----------  -------------  -----  -------  --------
+trtype_str           0.574   0.95     0.52         1
+"
