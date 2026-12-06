@@ -13,6 +13,31 @@ This repository is **not affiliated with the original authors**. Their code and 
 - Model comparison of the 1-state (gradual learning) and n-state (state inference) models using BIC, per session
 - The association between trait anxiety and relative model fit in the 90/10 session
 
+## STEP BY STEP GUIDE
+```
+0. 0_install_dependencies.R
+1. R/1_data_labelling.R          ->  data/processed/labelled_data.csv
+2. R/extract_subjects.R    ->  data/processed/S<study>_C<contingency>/<participant>.csv   (once per session)
+Copy:
+The subjectwise csv files into:
+state-inference-models_matlab/data/processed/subjectwise_data/
+
+Then:
+open `Zika_latent_state_inference.prj` in matlab
+
+Then:
+run nstate_multifit.mlx and onestate_multifit.mlx
+
+Before running 4_plotting_model_fit.R.
+Copy `onestate_full_results.csv`, `nstate_full_results.csv` 
+from:
+state-inference-models_matlab/output   
+To:
+`data/input/` onestate_full_results.csv, nstate_full_results.csv
+
+R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
+```
+
 ## Results at a glance
 | Analysis | Original paper | This replication |
 |---|---|---|
