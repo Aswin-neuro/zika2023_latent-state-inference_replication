@@ -43,7 +43,7 @@ Both models represent the belief about shock probability as a beta distribution,
 The predicted rating is the mode of that distribution, (α − 1) / (α + β − 2), 
 and its standard deviation is the uncertainty of the state.
 
-**1-state model (gradual learning).** 
+### 1-state model (gradual learning).
 
 After a shock, α ← λ(α + τ<sub>sh</sub>) and β ← λβ. 
 
@@ -63,7 +63,8 @@ with bounds from the original config file:
 
 λ ∈ [0.001, 0.999], fitted in log space.
 
-**n-state model (state inference).** 
+
+### n-state model (state inference).
 
 Each state is a beta distribution updated as in the 1-state model; 
 
@@ -83,7 +84,8 @@ so each new state is harder to create.
 
 Free parameters: the five above plus the threshold η ∈ [1, 10]; in the original config, λ ∈ [0.0001, 0.9999].
 
-**Fitting and comparison.** 
+
+## Fitting and comparison.
 
 Parameters are estimated by minimising the negative log-likelihood of the ratings with BADS (Acerbi & Ma, 2017), 
 
