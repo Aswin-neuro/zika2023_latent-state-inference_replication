@@ -1,8 +1,0 @@
-"0","study_str_df <- df |>  filter(study_str == 'study_3')"
-"0","unique(study_str_df$contingency)"
-"1","[1]"
-"1"," ""60/40"""
-"1"," ""75/25"""
-"1"," ""90/10"""
-"1","
-"
