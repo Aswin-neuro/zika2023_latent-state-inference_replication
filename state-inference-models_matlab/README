@@ -1,0 +1,29 @@
+# Model fitting (MATLAB)
+
+Fits the 1-state (gradual learning) and n-state (state inference) models from
+Zika et al. (2023) to each participant's reversal-cue ratings, and saves BIC scores
+used by the R analyses.
+
+## Requirements
+- MATLAB (TODO: version, e.g. R2024b)
+- TODO: any toolboxes used
+- BADS (Bayesian Adaptive Direct Search): https://github.com/acerbilab/bads
+  – install separately and add to the MATLAB path
+
+## How to run
+1. Open `TODO.prj` in MATLAB (this sets up the paths).
+2. Run `TODO_main_script.m`.
+
+Input: per-participant files in `../data/processed/S<study>_C<contingency>/`
+(created by `extract_subjects.R`).
+Output: `../data/input/nstate_full_results.csv` and `../data/input/onestate_full_results.csv`.
+
+## Models
+See Methods in Zika et al. (2023), https://doi.org/10.1038/s41467-023-39825-3.
+TODO: note any differences from the original implementation
+(e.g. number of fitting runs, parameter bounds).
+
+## Attribution
+TODO: state whether this code is adapted from the original authors'
+repository (https://github.com/ozika/trait-anxiety-and-state-inference-zika2023)
+or written from scratch.
