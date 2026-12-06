@@ -8,31 +8,6 @@ This folder is adapted from the original authors' model code: https://github.com
 All credit for the models belongs to the original authors (see [Credits](#credits)). 
 This is not an official release of their code.
 
-## STEP BY STEP GUIDE
-```
-0. 0_install_dependencies.R
-1. R/1_data_labelling.R          ->  data/processed/labelled_data.csv
-2. R/extract_subjects.R    ->  data/processed/S<study>_C<contingency>/<participant>.csv   (once per session)
-Copy:
-The subjectwise csv files into:
-state-inference-models_matlab/data/processed/subjectwise_data/
-
-Then:
-open `Zika_latent_state_inference.prj` in matlab
-
-Then:
-run nstate_multifit.mlx and onestate_multifit.mlx
-
-Before running 4_plotting_model_fit.R.
-Copy `onestate_full_results.csv`, `nstate_full_results.csv` 
-from:
-state-inference-models_matlab/output   
-To:
-`data/input/` onestate_full_results.csv, nstate_full_results.csv
-
-R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
-```
-
 ## Requirements
 
 - MATLAB (**R2026a** the version you used; the original repository states MATLAB 2018 or later)
