@@ -78,7 +78,7 @@ Run the scripts in this order:
 
 ## Outputs and plots
 **trait anxiety vs mean probability regression**
-<img width="750" height="1200" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
+<img width="500" height="600" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
 **Trait anxiety scores vs Model fit regression**
 <img width="1050" height="750" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
 **Subjective probability Ratings vs Trait Anxiety groups (median split)**
