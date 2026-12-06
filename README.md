@@ -76,6 +76,19 @@ Run the scripts in this order:
 5. **`stats_notebook.Rmd`** – linear mixed model results
 6. **`model_fit_plots.R`** – saves `outputs/ta_vs_fit.png` and `outputs/bic_vs_contingency.png`
 
+## Outputs and plots
+**trait anxiety vs mean probability regression**
+<img width="1500" height="1800" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
+**Trait anxiety scores vs Model fit regression**
+<img width="2100" height="1500" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
+**Subjective probability Ratings vs Trait Anxiety groups (median split)**
+<img width="1500" height="1800" alt="meanprob_vs_anxiety" src="https://github.com/user-attachments/assets/12130f06-3bdd-45bd-8012-b70ad857e143" />
+**Above plot - But for different stochasticities(noise) conditions**
+<img width="2100" height="1500" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/d894d192-5dbb-4360-bcff-797ea5d431e5" />
+**Model fit values(all subjects) - for Onestate vs Nstate **
+<img width="2100" height="1500" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
+
+
 ## Specifications
 R version 4.6.2 (2026-10-29)
 Platform: x86_64-redhat-linux-gnu
