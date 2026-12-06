@@ -4,7 +4,8 @@ Fits the 1-state (gradual learning) and n-state (state inference) models of Zika
 to each participant's reversal-cue shock-probability ratings, and saves the fit results (including BIC) 
 used by the R analyses.
 
-This folder is adapted from the original authors' model code: https://github.com/ozika/state-inference-models-zika2022. 
+This folder is adapted from the original authors' model code: 
+https://github.com/ozika/state-inference-models-zika2022. 
 All credit for the models belongs to the original authors (see [Credits](#credits)). 
 This is not an official release of their code.
 
@@ -39,25 +40,41 @@ This is not an official release of their code.
 ## Models
 
 Both models represent the belief about shock probability as a beta distribution, Beta(α, β). 
-The predicted rating is the mode of that distribution, (α − 1) / (α + β − 2), and its standard deviation is the uncertainty of the state.
+The predicted rating is the mode of that distribution, (α − 1) / (α + β − 2), 
+and its standard deviation is the uncertainty of the state.
 
-**1-state model (gradual learning).** After a shock, α ← λ(α + τ<sub>sh</sub>) and β ← λβ. After no shock, β ← λ(β + τ<sub>nosh</sub>) and α ← λα. λ acts as decay (forgetting). α and β are kept above 1, and α + β is capped at 30.
-Free parameters, with bounds from the original config file: τ<sub>sh</sub>, τ<sub>nosh</sub> ∈ [0, 2]; α<sub>0</sub>, β<sub>0</sub> ∈ [1, 10]; λ ∈ [0.001, 0.999], fitted in log space.
+**1-state model (gradual learning).** 
+After a shock, α ← λ(α + τ<sub>sh</sub>) and β ← λβ. 
+After no shock, β ← λ(β + τ<sub>nosh</sub>) and α ← λα. 
+λ acts as decay (forgetting). 
+α and β are kept above 1, and α + β is capped at 30.
+Free parameters, 
+with bounds from the original config file: 
+τ<sub>sh</sub>, τ<sub>nosh</sub> ∈ [0, 2]; 
+α<sub>0</sub>, β<sub>0</sub> ∈ [1, 10]; 
+λ ∈ [0.001, 0.999], fitted in log space.
 
-**n-state model (state inference).** Each state is a beta distribution updated as in the 1-state model; inactive states decay by λ. The model tracks a running surprise, S<sub>t</sub> = (1 − π) S<sub>t−1</sub> + π |O<sub>t</sub> − P̂<sub>t</sub>|. When S exceeds σ·η (σ = uncertainty of the current state), the model compares the existing states and switches to the most likely one or keeps the current one. When S also exceeds σ·η·q, it switches to a suitable existing state or, if none exists, creates a new one. q grows with the number of states following a Chinese Restaurant Process, so each new state is harder to create.
+**n-state model (state inference).** 
+Each state is a beta distribution updated as in the 1-state model; 
+inactive states decay by λ. 
+The model tracks a running surprise, S<sub>t</sub> = (1 − π) S<sub>t−1</sub> + π |O<sub>t</sub> − P̂<sub>t</sub>|. 
+When S exceeds σ·η (σ = uncertainty of the current state), 
+the model compares the existing states and switches to the most likely one or keeps the current one. 
+When S also exceeds σ·η·q, it switches to a suitable existing state or, if none exists, creates a new one. 
+q grows with the number of states following a Chinese Restaurant Process, 
+so each new state is harder to create.
+
 Free parameters: the five above plus the threshold η ∈ [1, 10]; in the original config, λ ∈ [0.0001, 0.9999].
 
-**Fitting and comparison.** Parameters are estimated by minimising the negative log-likelihood of the ratings with BADS (Acerbi & Ma, 2017), restarting from several starting points (`noruns` in the config files). The likelihood of each rating is the density of the active state's beta distribution at that rating: −log(0.0001 + BetaPDF(rating | α<sub>t</sub>, β<sub>t</sub>)). The models are compared with BIC. In the R analyses, relative fit = BIC<sub>1-state</sub> − BIC<sub>n-state</sub>, so positive values favour the n-state model.
+**Fitting and comparison.** 
+Parameters are estimated by minimising the negative log-likelihood of the ratings with BADS (Acerbi & Ma, 2017), 
+restarting from several starting points (`noruns` in the config files). 
+The likelihood of each rating is the density of the 
+active state's beta distribution at that rating: −log(0.0001 + BetaPDF(rating | α<sub>t</sub>, β<sub>t</sub>)). 
+The models are compared with BIC. In the R analyses, relative fit = BIC<sub>1-state</sub> − BIC<sub>n-state</sub>, 
+so positive values favour the n-state model.
 
 Full equations: Methods section of Zika et al. (2023).
-
-## Notes on the original implementation
-
-Differences between the public model code and the paper's Methods, found in the original repository's files (**TODO:** check these against the settings you used):
-
-- **Number of fitting runs:** `config_1state_model.m` sets 45 runs; `config_nstate_model.m` sets 5. The paper states 45 runs for every model.
-- **Bounds on λ** differ between the two configs (see [Models](#models)).
-- **Surprise weight π** is fixed at 0.3 in `nstate_model.m`; the paper's main text does not report this value.
 
 ## Known issues
 
