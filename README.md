@@ -134,14 +134,18 @@ All file paths use the [`here`](https://here.r-lib.org/) package, which finds th
 <img width="600" height="400" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
 
 ## AI usage ethics
-- The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/variables and actually plotting.
+- The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/
+variables and actually plotting.
 - Debugging and integrity checks are done with ai assistance.
 - The code is mine, aside from these.
   
 ## Specifications
 R version 4.6.2 (2026-10-29)
+
 Platform: x86_64-redhat-linux-gnu
+
 Running under: Fedora Linux 44 (KDE Plasma Desktop Edition)
+
 Package versions: lme4 2.0-6, lmerTest 3.2-1, emmeans 2.0.4, effectsize 1.0.3, ggplot2 4.0.3.
 
 ## Citation
