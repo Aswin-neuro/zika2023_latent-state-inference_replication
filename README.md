@@ -11,7 +11,7 @@ Exploratory Data Analysis\
 Statistics and linear mixed model (LMM)\
 Finished the incomplete pipeline for Model fitting to subjects from base models and optimizers from the author's repository\
 Created the entire data analysis and statistics replication pipeline from their raw data instead of their pipeline which uses plot-ready(many small) csv files instead of rawdata directly.\
-(It is convenient, but some conversions or filtering were not obvious.)
+(It is convenient, but some conversions or data organising were not obvious.)
 
 ## Outputs and plots
 **trait anxiety vs mean probability regression**
