@@ -9,29 +9,20 @@ https://github.com/ozika/state-inference-models-zika2022.
 All credit for the models belongs to the original authors (see [Credits](#credits)). 
 This is not an official release of their code.
 
-## Requirements
+## How to run:
+```
+1. Matlab: open project -> **state-inference-models_matlab/Zika_latent_state_inference.prj**
+2. Run onestate_multifit.mlx first section -> save using the second section of notebook
+3. Run nstate_multifit.mlx first & second section
+Note: section-1 and section-2 of both notebooks should be ran one after another.
+Note: Restart the session after running each notebook
+You will get onestate_multifit.mlx and nstate_multifit.mlx in state_inference..../output/
+```
 
-- MATLAB (**R2026a** the version you used; the original repository states MATLAB 2018 or later)
-- Statistics and Machine Learning Toolbox (the model code uses `betapdf` and `normpdf`)
-**BADS v1.1.1** is included in `state-inference-models/utils/bads` and is added to the MATLAB path
-  automatically when you open the project. Newer BADS versions do not work with this
-  code by default (see [Known issues](#known-issues)).
-  ```bash
-  git clone --branch v1.1.1 https://github.com/acerbilab/bads.git
-  ```
-  ```matlab
-  addpath(genpath('path/to/bads'))
-  ```
+**Added Feature: Pausing and resuming**
 
-## Guidelines for using the script
-
-Added Feature: Pausing and resuming
 Press **Ctrl+C** to pause. Rerun the script to continue; finished subjects are skipped.
-Run `clear results` before a fresh run or before switching between the 'onestate_multifit' and 'nstate_multifit' scripts.
-
-**pause will work, but do not close matlab during a single run!**
-
-**Make sure to do `clear results` in terminal or restart matlab between running the `onestate`**
+But matlab shall not be closed until one notebook running is complete.
 
 **Why resuming is safe:** fitted subjects are kept in `results` and skipped by file name.
 Before each subject, the random number generator is reset (`rng(77, 'twister')`), which
@@ -40,80 +31,6 @@ own data, and a resumed run gives the same results as an uninterrupted one.
 
 **Limits:** progress is lost if MATLAB closes, and the subject files must not change between
 pausing and resuming.
-
-1. Open `Zika_latent_state_inference.prj` in MATLAB (this sets up the paths).
-2. Run `nstate_multifit.mlx`(for fitting to Nstate model) & `onestate_multifit.mlx`(for fitting to Onestate model)
-- to get a csv file containing subjectwise fitted parameter values, NLL and BIC in the `/output` directory.
-
-**Input:** one CSV per participant, written by `R/extract_subjects.R`. The model code expects:
-- outcomes coded `0` = no shock, `1` = shock
-- ratings on a 0–1 scale (ratings of exactly 0 are set to 0.001 before the likelihood is computed)
-
-**Output** (written to `/output`):
-- `onestate_full_results.csv` and `nstate_full_results.csv`: one row per participant file. 
-- `R/4_plotting_model_fit.R` reads the `Subject` (input file name) and `BIC` columns.
-
-## Models
-
-Both models represent the belief about shock probability as a beta distribution, Beta(α, β). 
-The predicted rating is the mode of that distribution, (α − 1) / (α + β − 2), 
-and its standard deviation is the uncertainty of the state.
-
-### 1-state model (gradual learning).
-
-After a shock, α ← λ(α + τ<sub>sh</sub>) and β ← λβ. 
-
-After no shock, β ← λ(β + τ<sub>nosh</sub>) and α ← λα. 
-
-λ acts as decay (forgetting). 
-
-α and β are kept above 1, and α + β is capped at 30.
-
-Free parameters, 
-
-with bounds from the original config file: 
-
-τ<sub>sh</sub>, τ<sub>nosh</sub> ∈ [0, 2]; 
-
-α<sub>0</sub>, β<sub>0</sub> ∈ [1, 10]; 
-
-λ ∈ [0.001, 0.999], fitted in log space.
-
-
-### n-state model (state inference).
-
-Each state is a beta distribution updated as in the 1-state model; 
-
-inactive states decay by λ. 
-
-The model tracks a running surprise, S<sub>t</sub> = (1 − π) S<sub>t−1</sub> + π |O<sub>t</sub> − P̂<sub>t</sub>|. 
-
-When S exceeds σ·η (σ = uncertainty of the current state), 
-
-the model compares the existing states and switches to the most likely one or keeps the current one. 
-
-When S also exceeds σ·η·q, it switches to a suitable existing state or, if none exists, creates a new one. 
-
-q grows with the number of states following a Chinese Restaurant Process, 
-
-so each new state is harder to create.
-
-Free parameters: the five above plus the threshold η ∈ [1, 10]; in the original config, λ ∈ [0.0001, 0.9999].
-
-
-## Fitting and comparison.
-
-Parameters are estimated by minimising the negative log-likelihood of the ratings with BADS (Acerbi & Ma, 2017), 
-
-restarting from several starting points (`noruns` in the config files). 
-
-The likelihood of each rating is the density of the 
-
-active state's beta distribution at that rating: −log(0.0001 + BetaPDF(rating | α<sub>t</sub>, β<sub>t</sub>)). 
-
-The models are compared with BIC. In the R analyses, relative fit = BIC<sub>1-state</sub> − BIC<sub>n-state</sub>, 
-
-so positive values favour the n-state model.
 
 Full equations: Methods section of Zika et al. (2023).
 
