@@ -19,36 +19,38 @@ This repository is **not affiliated with the original authors**. Their code and 
 
 1. R/1_data_labelling.R
 ->  creates: data/processed/ labelled_data.csv
+
 2. 2_plotting_anxiety.R
 -> plots: outputs/ meanprob_vs_anxiety.png, ta_vs_mean_prob_regression.png & fig2b_rating_by_session.png
+
 3. 3_statistical_tests.rmd
 -> notebook for the LMM results and statistics.
 _step 2 and 3 can be run anytime, not part of the workflow_
 
-2. R/extract_subjects.R
+4. R/extract_subjects.R
 -> creates:  data/processed/folder(named eg: S3_90)/*subject.csv
 (for all subjects in that criterion)
 
-3. Copy:
+5. Copy:
 The subjectwise csv files into:
 state-inference-models_matlab/data/processed/subjectwise_data/
 
-4. Then:
+6. Then:
 open `Zika_latent_state_inference.prj` in matlab # automatically sets the path and data 
 _small tinkering might be needed at times_
 
-5. Then:
+7. Then:
 run nstate_multifit.mlx and onestate_multifit.mlx
 -> creates: outputs/nstate_full_results.csv 
 warning!: restart sessions in between the scripts
 
-6. Copy `nstate_full_results.csv`, `nstate_full_results.csv` 
+8. Copy `nstate_full_results.csv`, `nstate_full_results.csv` 
 from:
 state-inference-models_matlab/outputs/   
 To:
 `data/input/` onestate_full_results.csv, nstate_full_results.csv
 
-7. R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
+9. R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
 
 
 All file paths use the [`here`](https://here.r-lib.org/) package, which finds the project root automatically. Run the scripts from inside this repository, for example by opening it as an RStudio project.
