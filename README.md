@@ -55,20 +55,26 @@ R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingen
 
 ## Repository structure
 
-**TODO:** rename the files below to match the actual filenames.
-
 ```
-├── install_dependencies.R   # installs all required R packages
-├── label_data.R             # merges raw ratings with trait anxiety scores, rescales ratings to 0–1
+├── 0_install_dependencies.R   # installs all required R packages
+├── 1_data_labelling.R           # merges raw ratings with trait anxiety scores, rescales ratings to 0–1
 ├── extract_subjects.R       # writes one reversal-cue file per participant, for model fitting
-├── eda_plots.R              # figures of stable-cue ratings
-├── stats_notebook.Rmd       # linear mixed models for stable-cue ratings
-├── model_fit_plots.R        # trait anxiety vs relative model fit; mean BIC per session
+├── 2_plotting_anxiety.R             # figures of stable-cue ratings
+├── 3_statistical_tests.rmd       # linear mixed models for stable-cue ratings
+├── 4_plotting_model_fit.R        # trait anxiety vs relative model fit; mean BIC per session
 ├── data/
 │   ├── raw/                 # original data files (see Data)
 │   ├── processed/           # created by the scripts
 │   └── input/               # model-fitting results used by model_fit_plots.R
 └── outputs/                 # saved figures
+|__ state-inference-models_matlab # Model Fitting repo
+    |__ data/subjectwise_data/ # put the subjectwise data extracted here
+    |__ resources
+    |__ scripts
+    |__ utils
+    |__ outputs
+    |__ nstate_multigfit.mlx # script for nstate fitting
+    |__ onestate_multifit.mlx # script for onestate fitting
 ```
 
 ## Data
