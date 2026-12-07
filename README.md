@@ -20,19 +20,19 @@ Created the entire data analysis and statistics replication pipeline from their 
 
 **Trait anxiety scores vs Model fit regression**
 
-<img width="600" height="450" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
+<img width="400" height="350" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
 
 **Subjective probability Ratings vs Trait Anxiety groups (median split)**
 
-<img width="450" height="600" alt="meanprob_vs_anxiety" src="https://github.com/user-attachments/assets/12130f06-3bdd-45bd-8012-b70ad857e143" />
+<img width="350" height="400" alt="meanprob_vs_anxiety" src="https://github.com/user-attachments/assets/12130f06-3bdd-45bd-8012-b70ad857e143" />
 
 **Above plot - But for different stochasticities(noise) conditions**
 
-<img width="600" height="400" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/d894d192-5dbb-4360-bcff-797ea5d431e5" />
+<img width="350" height="200" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/d894d192-5dbb-4360-bcff-797ea5d431e5" />
 
 **Model fit values(all subjects) - for Onestate vs Nstate **
 
-<img width="600" height="400" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
+<img width="400" height="250" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
 
 ## AI usage ethics
 - The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/
