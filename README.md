@@ -161,4 +161,6 @@ Aswin Pradeep ([@Aswin-neuro](https://github.com/Aswin-neuro)) – Integrated BS
 
 ## Licence
 
-The data remain under the original authors' licence.
+The data and this repository remain under the original authors' licence.
+Code: GNU GPLv3 (see LICENSE.md)
+Data: CC BY-NC 4.0 International license see here
