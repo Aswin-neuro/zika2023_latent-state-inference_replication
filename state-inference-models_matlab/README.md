@@ -23,7 +23,23 @@ This is not an official release of their code.
   addpath(genpath('path/to/bads'))
   ```
 
-## Some Steps in Detail
+## Guidelines for using the script
+
+Added Feature: Pausing and resuming
+Press **Ctrl+C** to pause. Rerun the script to continue; finished subjects are skipped.
+Run `clear results` before a fresh run or before switching between the 'onestate_multifit' and 'nstate_multifit' scripts.
+
+**pause will work, but do not close matlab during a single run!**
+
+**Make sure to do `clear results` in terminal or restart matlab between running the `onestate`**
+
+**Why resuming is safe:** fitted subjects are kept in `results` and skipped by file name.
+Before each subject, the random number generator is reset (`rng(77, 'twister')`), which
+restarts the same fixed sequence of random numbers. Each fit therefore depends only on its
+own data, and a resumed run gives the same results as an uninterrupted one.
+
+**Limits:** progress is lost if MATLAB closes, and the subject files must not change between
+pausing and resuming.
 
 1. Open `Zika_latent_state_inference.prj` in MATLAB (this sets up the paths).
 2. Run `nstate_multifit.mlx`(for fitting to Nstate model) & `onestate_multifit.mlx`(for fitting to Onestate model)
