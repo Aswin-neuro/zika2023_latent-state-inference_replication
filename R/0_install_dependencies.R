@@ -10,6 +10,11 @@ install.packages(missing, repos = "https://cloud.r-project.org")
 failed <- pkgs[!pkgs %in% rownames(installed.packages())]
 if (length(failed) > 0) cat("Could not install:", failed, "\n") else cat("All packages installed.\n")
 
-source("install_dependencies.R")                          # defines pkgs
-invisible(lapply(pkgs, library, character.only = TRUE))   # load them all so they're listed
-writeLines(capture.output(sessionInfo()), "session_info.txt")
+
+# record R and package versions in session_info.txt
+# only the author sets this to TRUE, so other users don't overwrite the file
+save_session_info <- FALSE
+if (save_session_info) {
+  invisible(lapply(pkgs, library, character.only = TRUE))  # load every package so it's listed
+  writeLines(capture.output(sessionInfo()), "session_info.txt")
+}

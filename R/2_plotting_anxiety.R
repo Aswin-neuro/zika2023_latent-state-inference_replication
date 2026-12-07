@@ -40,9 +40,6 @@ plot_A <- ggplot2::ggplot(df_plot, ggplot2::aes(x = trtype_str, y = mean_prob, f
   ) +
   ggplot2::stat_summary(fun = mean, geom = "point", shape = 23, size = 4,
                         stroke = 1.5, fill = "white", colour = "black") +
-  ggsignif::geom_signif(comparisons = list(c("hi-prob", "low-prob")),
-                        annotations = "*", y_position = 0.98, tip_length = 0,
-                        colour = "black") +
   ggplot2::guides(fill = ggplot2::guide_legend(override.aes = list(colour = NA, linetype = 0,
                                                                    shape = NA, alpha = 1)))+
   ggplot2::scale_fill_manual(values = cols, name = "Stable cue",
@@ -113,12 +110,6 @@ truth <- data.frame(
 em_b <-emmeans::emmeans(m_full, pairwise ~ trtype_str | contingency)
 means_b <- summary(em_b$emmeans) |> as.data.frame() # mean per cue per sesh
 
-# HC vs LC test within each session, from the LMM
-stars <-summary(emmeans::emmeans(m_full, pairwise ~ trtype_str | contingency)$contrasts) |>
-  as.data.frame() |> # this gives the estimated means for each trtype_str level.
-  dplyr::mutate(x = as.numeric(factor(contingency)),
-                lab = ifelse(p.value < .05, "*", ""))
-
 plot_C <-ggplot2::ggplot(df_lmm, ggplot2::aes(x = contingency, y = prob, fill = trtype_str)) +
   ggplot2::scale_x_discrete() +
   ggplot2::geom_segment(data = truth,
@@ -131,10 +122,6 @@ plot_C <-ggplot2::ggplot(df_lmm, ggplot2::aes(x = contingency, y = prob, fill = 
   ggplot2::geom_point(ggplot2::aes(colour = trtype_str),
                       position = ggplot2::position_jitterdodge(jitter.width = 0.1, dodge.width = 0.4, seed = 1),
                       size = 1.8, alpha = .5) +
-  ggplot2::geom_segment(data = stars, ggplot2::aes(x = x - 0.1, xend = x + 0.1, y = 1.02, yend = 1.02),
-                        inherit.aes = FALSE) +
-  ggplot2::geom_text(data = stars, ggplot2::aes(x = x, y = 1.05, label = lab),
-                     inherit.aes = FALSE, size = 6) +
   ggplot2::guides(fill = ggplot2::guide_legend(override.aes = list(colour = NA, linetype = 0,
                                                                    shape = NA, alpha = 1))) +
   ggplot2::geom_point(data = means_b, ggplot2::aes(x = contingency, y = emmean, group = trtype_str),
