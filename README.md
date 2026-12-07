@@ -15,30 +15,39 @@ Created the entire data analysis and statistics replication pipeline from their 
 
 ## Outputs and plots
 
-**Trait Anxiety vs Mean Probability Regression**
+**Difference between high and low stable cue increased with Trait Anxiety**
 
 <img width="300" height="400" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
+TA x cue = F(1, 308.3) and p-value = 0.009 (there is a significant interaction between them)
 
-
-**Trait Anxiety Scores vs Model Fit Regression**
-
-<img width="400" height="350" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
-
-
-**Subjective Probability Ratings vs Trait Anxiety Groups (median split)**
+**Probability ratings were higher for the high-prob cue than the low-prob cue**
 
 <img width="350" height="400" alt="meanprob_vs_anxiety" src="https://github.com/user-attachments/assets/12130f06-3bdd-45bd-8012-b70ad857e143" />
 
+71.8% vs 30.2% (all subjects mean for each cue); cue main effect F(1, 308.3) = 425.0, p < 0.001
 
 **Above plot - But for different stochasticity(noise) conditions**
 
 <img width="500" height="350" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/eefd31e1-e1e4-4c27-959f-902a810adbd4" />
 
-
+The high–low cue gap widens from 60/40 to 90/10 (cue × session F(2, 308.3) = 32.63, p < 0.001)\
+and is significant in every session (all p < 0.001), as in the paper.\
+Dashed lines: true probabilities.
 
 **Model Fit Values(all subjects) - for Onestate vs Nstate**
 
 <img width="400" height="250" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
+
+Lower BIC = better fit. The n-state model wins in every session, with its advantage growing
+from 60/40 to 90/10, as in the paper (by smaller margins).
+
+**Trait Anxiety Scores vs Model Fit Regression**
+
+<img width="600" height="350" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
+Relative fit > 0 favours the n-state model for all noise conditions.\
+Trait anxiety correlates with relative fit in 90/10\
+(r(35) = 0.40, p = 0.014), matching the paper (r = 0.39).\
+ **Main Result for replication**
 
 ## AI usage ethics
 - The plotting aesthetics are ai generated from reference plots. (Not filling in the values/axes/
