@@ -43,7 +43,7 @@ Created the entire data analysis and statistics replication pipeline from their 
 - The plotting aesthetics are ai generated from reference plots. (Not filling in the values/axes/
 variables and actually plotting.)
 - Debugging and integrity checks are done with ai assistance.
-- Used some assistance in converting syntax from python to matlab. Which I verified afterwards (Since I am more fluent in python and R)
+- Used some assistance in converting/looking up syntax parallel of python for matlab. Which I verified afterwards (Since I am more fluent in python and R)
 - The code is mine, aside from these minor assistance from ai.
 
 ## STEP BY STEP GUIDE
