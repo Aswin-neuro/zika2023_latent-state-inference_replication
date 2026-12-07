@@ -87,5 +87,5 @@ Model comparison results are summarised in the [main README](../README.md).
 
 ## Licence
 
-- The original model code is © its authors. The original repository has no licence file (checked December 2026), so default copyright applies.
+- The original model code is © its authors.
 - BADS is licensed under GPL-3.0 and is not included in this repository.
