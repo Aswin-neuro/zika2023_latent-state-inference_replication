@@ -12,10 +12,14 @@ This is not an official release of their code.
 ## How to run:
 ```
 1. Matlab: open project -> **state-inference-models_matlab/Zika_latent_state_inference.prj**
+
 2. Run onestate_multifit.mlx first section -> save using the second section of notebook
+
 3. Run nstate_multifit.mlx first & second section
+
 Note: section-1 and section-2 of both notebooks should be ran one after another.
 Note: Restart the session after running each notebook
+
 You will get onestate_multifit.mlx and nstate_multifit.mlx in state_inference..../output/
 ```
 
