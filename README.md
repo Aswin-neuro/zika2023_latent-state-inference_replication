@@ -8,10 +8,10 @@ This repository is **not affiliated with the original authors**. Their code and 
 
 ## What is replicated
 
-- Shock-probability ratings for the two stable cues: effects of cue type, session (contingency) and trait anxiety, using linear mixed models
-- Figures of stable-cue ratings by cue, session and trait anxiety
-- Model comparison of the 1-state (gradual learning) and n-state (state inference) models using BIC, per session
-- The association between trait anxiety and relative model fit in the 90/10 session
+- Shock-probability ratings for the two stable cues: effects of cue type, session (contingency) and trait anxiety, using linear mixed models.
+- Figures of stable-cue ratings by cue, session and trait anxiety.
+- Model comparison of the 1-state (gradual learning) and n-state (state inference) models using BIC, per session.
+- The association between trait anxiety and relative model fit in the 90/10 session.
 
 ## STEP BY STEP GUIDE
 ```
@@ -51,6 +51,7 @@ To:
 7. R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
 
 
+All file paths use the [`here`](https://here.r-lib.org/) package, which finds the project root automatically. Run the scripts from inside this repository, for example by opening it as an RStudio project.
 ```
 
 ## Results at a glance
@@ -108,9 +109,6 @@ Zika, Ondrej, Wiech, Katja, Reinecke, Andrea, Browning, Michael, & Schuck, Nicol
 **Links**
 - Raw data: https://doi.org/10.5281/zenodo.7746105
 - Processed data and code: https://doi.org/10.5281/zenodo.7746122
-
-All file paths use the [`here`](https://here.r-lib.org/) package, which finds the project root automatically. Run the scripts from inside this repository, for example by opening it as an RStudio project.
-
 
 ## Outputs and plots
 **trait anxiety vs mean probability regression**
