@@ -137,6 +137,12 @@ While alpha_0 and beta_0 had 1 included. (division by zero issue if they got 1 d
 
 Model comparison results are summarised in the [main README](../README.md).
 
+### Errors in my code & Fixes:
+1. The previously reproduced results did not replicate exactly to zika's values.
+- Because I added a feature to continue the running where you left off. But there was no random seed value set per subject inside BADS. So continuing the fitting after distruption will result in a different random seed.
+
+2. Bounds are under evaluation
+
 ## Credits
 
 - **Original model code:** Ondrej Zika and Nicolas W. Schuck (software credit in the paper), https://github.com/ozika/state-inference-models-zika2022
