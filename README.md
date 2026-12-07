@@ -16,26 +16,41 @@ This repository is **not affiliated with the original authors**. Their code and 
 ## STEP BY STEP GUIDE
 ```
 0. 0_install_dependencies.R
-1. R/1_data_labelling.R          ->  data/processed/labelled_data.csv
-2. R/extract_subjects.R    ->  data/processed/S<study>_C<contingency>/<participant>.csv   (once per session)
-Copy:
+
+1. R/1_data_labelling.R
+->  creates: data/processed/ labelled_data.csv
+2. 2_plotting_anxiety.R
+-> plots: outputs/ meanprob_vs_anxiety.png, ta_vs_mean_prob_regression.png & fig2b_rating_by_session.png
+3. 3_statistical_tests.rmd
+-> notebook for the LMM results and statistics.
+_step 2 and 3 can be run anytime, not part of the workflow_
+
+2. R/extract_subjects.R
+-> creates:  data/processed/folder(named eg: S3_90)/*subject.csv
+(for all subjects in that criterion)
+
+3. Copy:
 The subjectwise csv files into:
 state-inference-models_matlab/data/processed/subjectwise_data/
 
-Then:
-open `Zika_latent_state_inference.prj` in matlab
+4. Then:
+open `Zika_latent_state_inference.prj` in matlab # automatically sets the path and data 
+_small tinkering might be needed at times_
 
-Then:
+5. Then:
 run nstate_multifit.mlx and onestate_multifit.mlx
+-> creates: outputs/nstate_full_results.csv 
+warning!: restart sessions in between the scripts
 
-Before running 4_plotting_model_fit.R.
-Copy `onestate_full_results.csv`, `nstate_full_results.csv` 
+6. Copy `nstate_full_results.csv`, `nstate_full_results.csv` 
 from:
-state-inference-models_matlab/output   
+state-inference-models_matlab/outputs/   
 To:
 `data/input/` onestate_full_results.csv, nstate_full_results.csv
 
-R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
+7. R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
+
+
 ```
 
 ## Results at a glance
@@ -83,35 +98,19 @@ R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingen
 ==============================================================================
 ```
 
-## Data
-
+## Data Ownership
 The data were collected and published by the original authors:
+Credits:
+```
+Zika, Ondrej, Wiech, Katja, Reinecke, Andrea, Browning, Michael, & Schuck, Nicolas. (2023). Raw data for: Trait anxiety is associated with hidden state inference during aversive reversal learning (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.7746105
+```
 
+**Links**
 - Raw data: https://doi.org/10.5281/zenodo.7746105
 - Processed data and code: https://doi.org/10.5281/zenodo.7746122
 
-Place `full_behavioural_raw_data.csv` and `rawdata_metadata.csv` in `data/raw/`.
-
-**TODO:** state whether the data files are included in this repository, and under which licence.
-
-## How to run
-
-**Requirements:** R (**TODO:** version – run `R.version.string`). Install all packages once:
-
-```r
-source("0_install_dependencies.R")
-```
-
 All file paths use the [`here`](https://here.r-lib.org/) package, which finds the project root automatically. Run the scripts from inside this repository, for example by opening it as an RStudio project.
 
-Run the scripts in this order:
-
-1. **`label_data.R`** – creates `data/processed/labelled_data.csv`
-2. **`extract_subjects.R`** – creates `data/processed/S<study>_C<contingency>/`, one CSV per participant. Set `study_num` and `contingency_val` at the top and run once per session.
-3. **Model fitting** – produces `data/input/nstate_full_results.csv` and `data/input/onestate_full_results.csv`. **TODO:** describe where the fitting code is and how to run it.
-4. **`eda_plots.R`** – saves stable-cue figures to `outputs/`
-5. **`stats_notebook.Rmd`** – linear mixed model results
-6. **`model_fit_plots.R`** – saves `outputs/ta_vs_fit.png` and `outputs/bic_vs_contingency.png`
 
 ## Outputs and plots
 **trait anxiety vs mean probability regression**
