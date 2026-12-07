@@ -6,12 +6,39 @@ Independent replication of the behavioural analyses and model comparison reporte
 
 This repository is **not affiliated with the original authors**. Their code and data are at https://github.com/ozika/trait-anxiety-and-state-inference-zika2023.
 
-## What is replicated
+## What is replicated & added
+Exploratory Data Analysis
+Statistics and linear mixed model (LMM)
+Finished the incomplete pipeline for Model fitting to subjects from base models and optimizers from the author's repository
+Created the entire data analysis and statistics replication pipeline from their raw data instead of their pipeline which uses plot-ready(many small) csv files instead of rawdata directly.
+(It is convenient, but some conversions or filtering were not obvious.)
 
-- Shock-probability ratings for the two stable cues: effects of cue type, session (contingency) and trait anxiety, using linear mixed models.
-- Figures of stable-cue ratings by cue, session and trait anxiety.
-- Model comparison of the 1-state (gradual learning) and n-state (state inference) models using BIC, per session.
-- The association between trait anxiety and relative model fit in the 90/10 session.
+## Outputs and plots
+**trait anxiety vs mean probability regression**
+
+<img width="500" height="600" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
+
+**Trait anxiety scores vs Model fit regression**
+
+<img width="600" height="450" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
+
+**Subjective probability Ratings vs Trait Anxiety groups (median split)**
+
+<img width="450" height="600" alt="meanprob_vs_anxiety" src="https://github.com/user-attachments/assets/12130f06-3bdd-45bd-8012-b70ad857e143" />
+
+**Above plot - But for different stochasticities(noise) conditions**
+
+<img width="600" height="400" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/d894d192-5dbb-4360-bcff-797ea5d431e5" />
+
+**Model fit values(all subjects) - for Onestate vs Nstate **
+
+<img width="600" height="400" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
+
+## AI usage ethics
+- The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/
+variables and actually plotting.
+- Debugging and integrity checks are done with ai assistance.
+- The code is mine, aside from these.
 
 ## STEP BY STEP GUIDE
 ```
@@ -112,33 +139,6 @@ Zika, Ondrej, Wiech, Katja, Reinecke, Andrea, Browning, Michael, & Schuck, Nicol
 - Raw data: https://doi.org/10.5281/zenodo.7746105
 - Processed data and code: https://doi.org/10.5281/zenodo.7746122
 
-## Outputs and plots
-**trait anxiety vs mean probability regression**
-
-<img width="500" height="600" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
-
-**Trait anxiety scores vs Model fit regression**
-
-<img width="600" height="450" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
-
-**Subjective probability Ratings vs Trait Anxiety groups (median split)**
-
-<img width="450" height="600" alt="meanprob_vs_anxiety" src="https://github.com/user-attachments/assets/12130f06-3bdd-45bd-8012-b70ad857e143" />
-
-**Above plot - But for different stochasticities(noise) conditions**
-
-<img width="600" height="400" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/d894d192-5dbb-4360-bcff-797ea5d431e5" />
-
-**Model fit values(all subjects) - for Onestate vs Nstate **
-
-<img width="600" height="400" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
-
-## AI usage ethics
-- The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/
-variables and actually plotting.
-- Debugging and integrity checks are done with ai assistance.
-- The code is mine, aside from these.
-  
 ## Specifications
 R version 4.6.2 (2026-10-29)
 
