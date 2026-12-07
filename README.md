@@ -32,7 +32,8 @@ Created the entire data analysis and statistics replication pipeline from their 
 
 **Above plot - But for different stochasticity(noise) conditions**
 
-<img width="350" height="200" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/d894d192-5dbb-4360-bcff-797ea5d431e5" />
+<img width="500" height="350" alt="fig2b_rating_by_session" src="https://github.com/user-attachments/assets/eefd31e1-e1e4-4c27-959f-902a810adbd4" />
+
 
 
 **Model Fit Values(all subjects) - for Onestate vs Nstate**
