@@ -1,12 +1,12 @@
 # Model fitting (MATLAB)
 
-Fits the 1-state (gradual learning) and n-state (state inference) models of Zika et al. (2023)\
-to each participant's reversal-cue shock-probability ratings, and saves the fit results (including BIC) 
+Fits the models of Zika et al. (2023)\
+to each participant's reversal-cue shock-probability ratings, and saves the fit results
 used by the R analyses.
 
 This folder is adapted from the original authors' model code:\
 https://github.com/ozika/state-inference-models-zika2022.\
-All credit for the models belongs to the original authors (see [Credits](#credits)).\ 
+All credit for the models belongs to the original authors\
 This is not an official release of their code.
 
 ## How to run:
@@ -78,7 +78,7 @@ Model comparison results are summarised in the [main README](../README.md).
 - Because I added a feature to continue the running where you left off. But there was no random seed value set per subject inside BADS. So continuing the fitting after distruption will result in a different random seed.
 
 2. Bounds are under evaluation ...
-
+- 
 ## Credits
 
 - **Original model code:** Ondrej Zika and Nicolas W. Schuck (software credit in the paper), https://github.com/ozika/state-inference-models-zika2022
