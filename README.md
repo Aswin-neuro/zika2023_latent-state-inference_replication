@@ -124,8 +124,7 @@ Run the scripts in this order:
 
 ## AI usage ethics
 - The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/variables and actually plotting.
-- Debugging and integrity checks are with ai assistance
-- Used ai in making the package refer for a function eg `(dplyr::filter)`
+- Debugging and integrity checks are done with ai assistance.
 - The code is mine, aside from these.
   
 ## Specifications
