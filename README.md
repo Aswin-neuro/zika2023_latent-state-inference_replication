@@ -18,6 +18,7 @@ Created the entire data analysis and statistics replication pipeline from their 
 **Difference between high and low stable cue increased with Trait Anxiety**
 
 <img width="300" height="400" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
+
 TA x cue = F(1, 308.3) and p-value = 0.009 (there is a significant interaction between them)
 
 **Probability ratings were higher for the high-prob cue than the low-prob cue**
