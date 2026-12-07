@@ -16,7 +16,7 @@ Created the entire data analysis and statistics replication pipeline from their 
 ## Outputs and plots
 **trait anxiety vs mean probability regression**
 
-<img width="500" height="600" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
+<img width="300" height="400" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
 
 **Trait anxiety scores vs Model fit regression**
 
