@@ -7,10 +7,10 @@ Independent replication of the behavioural analyses and model comparison reporte
 This repository is **not affiliated with the original authors**. Their code and data are at https://github.com/ozika/trait-anxiety-and-state-inference-zika2023.
 
 ## What is replicated & added
-Exploratory Data Analysis
-Statistics and linear mixed model (LMM)
-Finished the incomplete pipeline for Model fitting to subjects from base models and optimizers from the author's repository
-Created the entire data analysis and statistics replication pipeline from their raw data instead of their pipeline which uses plot-ready(many small) csv files instead of rawdata directly.
+Exploratory Data Analysis\
+Statistics and linear mixed model (LMM)\
+Finished the incomplete pipeline for Model fitting to subjects from base models and optimizers from the author's repository\
+Created the entire data analysis and statistics replication pipeline from their raw data instead of their pipeline which uses plot-ready(many small) csv files instead of rawdata directly.\
 (It is convenient, but some conversions or filtering were not obvious.)
 
 ## Outputs and plots
