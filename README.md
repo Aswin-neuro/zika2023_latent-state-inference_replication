@@ -43,7 +43,7 @@ from 60/40 to 90/10, as in the paper (by smaller margins).
 
 **Trait Anxiety Scores vs Model Fit Regression**
 
-<img width="400" height="350" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
+<img width="450" height="350" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
 Relative fit > 0 favours the n-state model for all noise conditions.\
 Trait anxiety correlates with relative fit in 90/10\
 (r(35) = 0.40, p = 0.014), matching the paper (r = 0.39).\
