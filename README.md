@@ -38,7 +38,8 @@ Created the entire data analysis and statistics replication pipeline from their 
 - The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/
 variables and actually plotting.
 - Debugging and integrity checks are done with ai assistance.
-- The code is mine, aside from these.
+- Used some assistance in converting syntax from python to matlab. Which I verified afterwards (Since I am more fluent in python and R)
+- The code is mine, aside from these minor assistances.
 
 ## STEP BY STEP GUIDE
 ```
@@ -136,16 +137,13 @@ Zika, Ondrej, Wiech, Katja, Reinecke, Andrea, Browning, Michael, & Schuck, Nicol
 ```
 
 **Links**
-- Raw data: https://doi.org/10.5281/zenodo.7746105
-- Processed data and code: https://doi.org/10.5281/zenodo.7746122
+Raw data: https://doi.org/10.5281/zenodo.7746105\
+Processed data and code: https://doi.org/10.5281/zenodo.7746122
 
 ## Specifications
-R version 4.6.2 (2026-10-29)
-
-Platform: x86_64-redhat-linux-gnu
-
-Running under: Fedora Linux 44 (KDE Plasma Desktop Edition)
-
+R version 4.6.2 (2026-10-29)\
+Platform: x86_64-redhat-linux-gnu\
+Running under: Fedora Linux 44 (KDE Plasma Desktop Edition)\
 Package versions: lme4 2.0-6, lmerTest 3.2-1, emmeans 2.0.4, effectsize 1.0.3, ggplot2 4.0.3.
 
 ## Citation
@@ -161,6 +159,6 @@ Aswin Pradeep ([@Aswin-neuro](https://github.com/Aswin-neuro)) – Integrated BS
 
 ## Licence
 
-The data and this repository remain under the original authors' licence.
-Code: GNU GPLv3 (see LICENSE.md)
+The data and this repository remain under the original authors' licence.\
+Code: GNU GPLv3 (see LICENSE.md)\
 Data: CC BY-NC 4.0 International license see here
