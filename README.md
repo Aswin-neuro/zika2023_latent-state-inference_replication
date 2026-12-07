@@ -40,11 +40,11 @@ Created the entire data analysis and statistics replication pipeline from their 
 <img width="400" height="250" alt="bic_vs_contingency" src="https://github.com/user-attachments/assets/a2aea4b2-0854-4099-b052-35ee5a7a739d" />
 
 ## AI usage ethics
-- The plotting aesthetics are entirely ai generated from reference plots. Not filling in the values/axes/
-variables and actually plotting.
+- The plotting aesthetics are ai generated from reference plots. (Not filling in the values/axes/
+variables and actually plotting.)
 - Debugging and integrity checks are done with ai assistance.
 - Used some assistance in converting syntax from python to matlab. Which I verified afterwards (Since I am more fluent in python and R)
-- The code is mine, aside from these minor assistances.
+- The code is mine, aside from these minor assistance from ai.
 
 ## STEP BY STEP GUIDE
 ```
