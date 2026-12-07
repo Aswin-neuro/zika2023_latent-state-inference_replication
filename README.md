@@ -19,7 +19,7 @@ Created the entire data analysis and statistics replication pipeline from their 
 
 <img width="300" height="400" alt="ta_vs_mean_prob_regression" src="https://github.com/user-attachments/assets/c8c8a088-a690-4cd9-a834-f118a2d00cbb" />
 
-TA x cue = F(1, 308.3) and p-value = 0.009 (there is a significant interaction between them)
+TA x cue : F(1, 308.3) = 6.91, p-value = 0.009 (there is a significant interaction between them)
 
 **Probability ratings were higher for the high-prob cue than the low-prob cue**
 
@@ -46,9 +46,9 @@ from 60/40 to 90/10, as in the paper (by smaller margins).
 
 <img width="450" height="350" alt="ta_vs_fit" src="https://github.com/user-attachments/assets/fa568feb-e00a-4700-98a6-9cd8caf11469" />
 
-Relative fit > 0 favours the n-state model for all noise conditions.\
-Trait anxiety correlates with relative fit in 90/10\
+Trait anxiety correlates with nstate model's relative BIC fit in 90/10\
 (r(35) = 0.40, p = 0.014), matching the paper (r = 0.39).\
+
  **Main Result for replication**
 
 ## AI usage ethics
@@ -65,20 +65,20 @@ variables and actually plotting.)
 1. R/1_data_labelling.R
 ->  creates: data/processed/ labelled_data.csv
 
-2. 2_plotting_anxiety.R
+2. R/2_plotting_anxiety.R
 -> plots: outputs/ meanprob_vs_anxiety.png, ta_vs_mean_prob_regression.png & fig2b_rating_by_session.png
 
-3. 3_statistical_tests.rmd
+3. R/3_statistical_tests.rmd
 -> notebook for the LMM results and statistics.
-_step 2 and 3 can be run anytime, not part of the workflow_
+_step 2 and 3 can be run anytime after step 1 is done, not part of the workflow_
 
 4. R/extract_subjects.R
--> creates:  data/processed/folder(named eg: S3_90)/*subject.csv
+-> creates:  data/processed/folder(named eg: S3_C90)/*subject.csv
 (for all subjects in that criterion)
 
 5. Copy:
 The subjectwise csv files into:
-state-inference-models_matlab/data/processed/subjectwise_data/
+state-inference-models_matlab/data/subjectwise_data/
 
 6. Then:
 open `Zika_latent_state_inference.prj` in matlab # automatically sets the path and data 
@@ -86,14 +86,14 @@ _small tinkering might be needed at times_
 
 7. Then:
 run nstate_multifit.mlx and onestate_multifit.mlx
--> creates: outputs/nstate_full_results.csv 
+-> creates: outputs/onestate_full_results.csv and outputs/nstate_full_results.csv
 warning!: restart sessions in between the scripts
 
-8. Copy `nstate_full_results.csv`, `nstate_full_results.csv` 
+8. Copy `onestate_full_results.csv`, `nstate_full_results.csv` 
 from:
 state-inference-models_matlab/outputs/   
 To:
-`data/input/` onestate_full_results.csv, nstate_full_results.csv
+`data/input/` onestate_full_results.csv and nstate_full_results.csv
 
 9. R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
 
@@ -140,7 +140,7 @@ All file paths use the [`here`](https://here.r-lib.org/) package, which finds th
     |__ scripts
     |__ utils
     |__ outputs
-    |__ nstate_multigfit.mlx # script for nstate fitting
+    |__ nstate_multifit.mlx # script for nstate fitting
     |__ onestate_multifit.mlx # script for onestate fitting
 
 ==============================================================================
@@ -175,7 +175,8 @@ If you use this repository, please cite the original paper (above) and the origi
 Aswin Pradeep ([@Aswin-neuro](https://github.com/Aswin-neuro)) – Integrated BS-MS (Biology major, Data Science minor), IISER Mohali; Student Research Associate, Decision Lab, IIT Kanpur
 
 ## Licence
+Same as the original authors. Code: GNU GPLv3 (see `LICENSE.md`).
+Data: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); files in `data/processed/` are modified from it.\
+Exception: the model functions in `state-inference-models_matlab/scripts/models/` and `scripts/config/` come from the
+[authors' model repository](https://github.com/ozika/state-inference-models-zika2022), which has no licence.
 
-The data and this repository remain under the original authors' licence.\
-Code: GNU GPLv3 (see LICENSE.md)\
-Data: CC BY-NC 4.0 International license see here
