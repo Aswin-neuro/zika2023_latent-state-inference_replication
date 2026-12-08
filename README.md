@@ -98,8 +98,8 @@ To:
 9. R/4_plotting_model_fit.R     ->  outputs/ta_vs_fit.png, outputs/bic_vs_contingency.png
 
 
-All file paths use the [`here`](https://here.r-lib.org/) package, which finds the project root automatically. Run the scripts from inside this repository, for example by opening it as an RStudio project.
 ```
+All file paths use the [`here`](https://here.r-lib.org/) package, which finds the project root automatically. Run the scripts from inside this repository, for example by opening it as an RStudio project.
 
 ## Results at a glance
 | Analysis | Original paper | This replication |
